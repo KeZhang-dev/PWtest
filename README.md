@@ -1,5 +1,12 @@
-### Ngx-Admin Angular 14 application from akveo.com
+# PWtest
 
-This is modified and more lightweight version of original application to practice UI Automation with Playwright.
+An Angular app for practicing UI test automation with Playwright.
 
-The original repo is here: https://github.com/akveo/ngx-admin# PWtest
+## Getting Started
+
+```bash
+npm install
+npm start
+```
+
+Then open http://localhost:4200
