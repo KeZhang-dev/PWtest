@@ -85,5 +85,9 @@ test.describe('suite01', () => {
 
         //locator assertions
         await expect(basicFormButton).toHaveText('Submit')
+
+        //这里补充一个soft assertion，假如前面的断言失败了，后面的断言还是会继续执行，而不会中断整个测试用例。
+        await expect.soft(basicFormButton).toHaveText('Submit9')
+        await basicFormButton.click()
     })
 })
