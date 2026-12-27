@@ -25,4 +25,20 @@ test.describe('Form Layouts page', () => {
         //loctor assertion
         await expect(usingTheGridEmailInput).toHaveValue('test2@test.com')
     })
+
+    test('radio button', async ({ page }) => {
+        const usingTheGridForm = page.locator('nb-card', { hasText: "Using the Grid" })
+
+        //我们用locator断言
+        // await usingTheGridForm.getByLabel('Option 1').check({ force: true })
+        await usingTheGridForm.getByRole('radio', { name: "Option 1" }).check({ force: true })
+        await expect(usingTheGridForm.getByRole('radio', { name: "Option 1" })).toBeChecked()
+
+        //测试第二个radio button
+        await usingTheGridForm.getByRole('radio', { name: "Option 2" }).check({ force: true })
+        await expect(usingTheGridForm.getByRole('radio', { name: "Option 2" })).toBeChecked()
+
+        //检查 Option 1 是否自动取消选中
+        await expect(usingTheGridForm.getByRole('radio', { name: "Option 1" })).not.toBeChecked()
+    })
 })
