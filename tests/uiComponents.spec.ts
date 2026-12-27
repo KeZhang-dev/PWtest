@@ -41,4 +41,16 @@ test.describe('Form Layouts page', () => {
         //检查 Option 1 是否自动取消选中
         await expect(usingTheGridForm.getByRole('radio', { name: "Option 1" })).not.toBeChecked()
     })
+
+    test('checkboxes', async ({ page }) => {
+        const usingBasicForm = page.locator('nb-card', { hasText: "Basic form" })
+        //先勾选
+        await usingBasicForm.getByRole('checkbox', { name: "Check me out" }).check({ force: true })
+        //检查勾选
+        await expect(usingBasicForm.getByRole('checkbox', { name: "Check me out" })).toBeChecked()
+        //取消勾选
+        await usingBasicForm.getByRole('checkbox', { name: "Check me out" }).uncheck({ force: true })
+        //检查取消勾选
+        await expect(usingBasicForm.getByRole('checkbox', { name: "Check me out" })).not.toBeChecked()
+    })
 })
